@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "glance-grove"
-version = "0.5.0"
+version = "0.5.1"
 description = "Curate ATLAS GLANCE analysis and publication registries and render searchable group pages"
 readme = "README.md"
 license = "GPL-3.0-only"

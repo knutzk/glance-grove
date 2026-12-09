@@ -1,0 +1,18 @@
+# v0.5.1 — GLANCE paper download compatibility
+
+This release restores API downloads when GLANCE paper responses contain the
+`draft1CdsUrl` and `draft2CdsUrl` fields. GROVE now uses stare 0.9.0, which
+accepts and preserves those fields in API snapshots. It also updates the bundled
+public DOI citation dictionary.
+
+## Upgrading from v0.5.0
+
+Upgrade `glance-grove` in your Python 3.13 environment and check
+`grove --version`. The dependency update also installs stare 0.9.0 and its
+compatible dependencies. Existing saved API and curated snapshots remain usable;
+no migration or fresh download is required. Rebuild the curated registry from a
+saved API snapshot to pick up the bundled citation updates, then rerender pages.
+To obtain the latest GLANCE data, run the usual authenticated refresh.
+
+Keep your previous environment, snapshots and generated site for rollback.
+Custom citation dictionaries remain separate from the bundled dictionary.
