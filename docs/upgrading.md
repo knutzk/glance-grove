@@ -5,6 +5,14 @@ a separate output directory. Keep the old environment and site until you have
 checked the candidate. Keep custom policies and citation stores outside the Python
 environment so reinstalling the package cannot replace your edits.
 
+## Upgrading to v0.5.1: GLANCE paper downloads
+
+Upgrade `glance-grove` to install stare 0.9.0, which accepts the new paper
+draft CDS URL fields returned by GLANCE. Existing snapshots remain readable;
+rebuild from a saved API snapshot to pick up updated bundled citations, then
+rerender pages. No fresh download is required for the citation update. Keep
+custom citation dictionaries and the previous environment for rollback.
+
 ## Upgrading to v0.5.0: GROVE field and browser names
 
 Version 0.5.0 replaces the remaining `gal` namespace with `grove`.
@@ -242,6 +250,7 @@ indefinite support for every previous file shape.
 
 ## Release history
 
+- [v0.5.1](https://github.com/knutzk/glance-grove/blob/main/.github/release-notes/v0.5.1.txt)
 - [v0.5.0](https://github.com/knutzk/glance-grove/blob/main/.github/release-notes/v0.5.0.txt)
 - [v0.4.0](https://github.com/knutzk/glance-grove/blob/main/.github/release-notes/v0.4.0.txt)
 - [v0.3.0](https://github.com/knutzk/glance-grove/blob/main/.github/release-notes/v0.3.0.txt)
