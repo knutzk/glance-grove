@@ -1,0 +1,13 @@
+# v0.5.2 — GLANCE analysis download compatibility
+
+GROVE now pins stare 0.9.1 so API downloads can read the optional `clonedFrom`
+field introduced in GLANCE API 2.4.0. GROVE 0.5.1 rejected analysis responses
+containing this field. The updated client preserves it in saved API snapshots.
+
+## Upgrading from v0.5.1
+
+Install the patch with `python -m pip install --upgrade glance-grove==0.5.2`
+in your Python 3.13 environment. If a consuming project pins GROVE, update its
+pin to 0.5.2 and reinstall its requirements. Retry the usual API download or
+refresh after upgrading. Existing saved API and curated snapshots can be reused
+directly for offline builds and rendering.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "glance-grove"
-version = "0.5.1"
+version = "0.5.2"
 description = "Curate ATLAS GLANCE analysis and publication registries and render searchable group pages"
 readme = "README.md"
 license = "GPL-3.0-only"
@@ -23,7 +23,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Physics",
     "Topic :: Text Processing :: Markup :: Markdown",
 ]
-dependencies = ["attrs>=26.1", "jsonschema>=4.23,<5", "rfc3339-validator>=0.1.4", "requests>=2.34", "stare==0.9.0"]
+dependencies = ["attrs>=26.1", "jsonschema>=4.23,<5", "rfc3339-validator>=0.1.4", "requests>=2.34", "stare==0.9.1"]
 
 [project.urls]
 Repository = "https://github.com/knutzk/glance-grove.git"

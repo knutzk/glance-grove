@@ -5,6 +5,14 @@ a separate output directory. Keep the old environment and site until you have
 checked the candidate. Keep custom policies and citation stores outside the Python
 environment so reinstalling the package cannot replace your edits.
 
+## Upgrading to v0.5.2 for GLANCE analysis downloads
+
+Install `glance-grove==0.5.2` in your Python 3.13 environment to get the pinned
+`stare==0.9.1` client. It accepts the optional `clonedFrom` field introduced
+in GLANCE API 2.4.0. If an analysis download failed during response validation,
+retry your usual `grove download-api` or `grove refresh` command after upgrading.
+You can continue building and rendering your saved v0.5.1 snapshots directly.
+
 ## Upgrading to v0.5.1: GLANCE paper downloads
 
 Upgrade `glance-grove` to install stare 0.9.0, which accepts the new paper
@@ -250,6 +258,7 @@ indefinite support for every previous file shape.
 
 ## Release history
 
+- [v0.5.2](https://github.com/knutzk/glance-grove/blob/main/.github/release-notes/v0.5.2.txt)
 - [v0.5.1](https://github.com/knutzk/glance-grove/blob/main/.github/release-notes/v0.5.1.txt)
 - [v0.5.0](https://github.com/knutzk/glance-grove/blob/main/.github/release-notes/v0.5.0.txt)
 - [v0.4.0](https://github.com/knutzk/glance-grove/blob/main/.github/release-notes/v0.4.0.txt)
