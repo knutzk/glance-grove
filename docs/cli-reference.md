@@ -92,8 +92,8 @@ are retained and enriched. HTML CSV exports cannot be used as input.
 
 ## `render-group`
 
-Prepare views and render four pages, browser assets and `view-report.json` from
-a saved curated registry. Runs offline; see [generated output](website.md).
+Prepare views and render four pages, a clickable analysis map, browser assets and
+`view-report.json` from a saved curated registry. Runs offline; see [generated output](website.md).
 
 | Option | Default / requirement | Meaning |
 | --- | --- | --- |

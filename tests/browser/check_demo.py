@@ -198,7 +198,9 @@ def check_local_group_preview(work, driver):
             "papers.md",
             "confnotes.md",
             "pubnotes.md",
+            "assets",
         }
+        assert {p.name for p in (staged / "assets").iterdir()} == {"analysis-map.svg"}
         assert not list(local.rglob("view-report.json"))
         assert not list(local.rglob("cookies.json"))
         assert not list(local.rglob("extra.md"))
@@ -413,6 +415,13 @@ def check_demo(work, driver):
 
     # Build the documentation site with the complete demo under its real subpath.
     subprocess.run([sys.executable, "scripts/docs.py", "build"], cwd=work, check=True)
+    ongoing = work / "site/examples/demo/ongoing/index.html"
+    link = BeautifulSoup(ongoing.read_text(), "html.parser").find(
+        "a", string="View the analysis map"
+    )
+    assert (ongoing.parent / link["href"]).resolve() == (
+        work / "site/examples/demo/assets/analysis-map.svg"
+    ).resolve(strict=True)
     assert not list((work / "site-src").rglob("view-report.json"))
     assert not (work / "site-src/.github").exists()
     assert not (work / "site/examples/demo/work").exists()

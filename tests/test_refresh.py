@@ -76,6 +76,7 @@ class RefreshTests(unittest.TestCase):
                         "pubnotes.md",
                         "view-report.json",
                         "assets/grove-common.js",
+                        "assets/analysis-map.svg",
                     ):
                         self.assertTrue((directory / name).is_file(), name)
                     self.assertIn(
@@ -92,6 +93,11 @@ class RefreshTests(unittest.TestCase):
             [*self.command("TOPQ"), "--snapshot", str(self.api)],
             [*self.command("TOPQ"), "--api-snapshot", str(self.pages / "papers.md")],
             [*self.command("TOPQ"), "--api-snapshot", str(self.pages)],
+            [
+                *self.command("TOPQ"),
+                "--snapshot",
+                str(self.pages / "assets/analysis-map.svg"),
+            ],
             [*self.command("TOPQ"), "--curation-config", str(bad_config)],
             [
                 *self.command("TOPQ"),

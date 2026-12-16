@@ -58,6 +58,7 @@ def provenance(view, revision=None):
 def ongoing_page(view, *, revision=None):
     out = "---\nhide:\n  - toc\n---\n\n"
     out += f"# {text(view.profile.title)} ongoing analyses\n\n"
+    out += "[View the analysis map](assets/analysis-map.svg)\n\n"
     out += curation_box(
         f"<p>Includes analyses with <strong>{text(view.profile.group)}</strong> as a leading or additional main group. "
         "Each analysis appears once, independently of the publication archive criteria.</p>\n"

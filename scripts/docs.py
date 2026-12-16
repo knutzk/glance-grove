@@ -113,7 +113,7 @@ def demo_profile(policy):
 
 @lru_cache(maxsize=1)
 def demo_pages(snapshot, policy):
-    """Render only the fixed synthetic input; publish only the four demo pages."""
+    """Render the demo pages and their map from the fixed synthetic input."""
     from grove.views.build import render_group
 
     with TemporaryDirectory(prefix="glance-docs-demo-") as directory:
@@ -122,8 +122,8 @@ def demo_pages(snapshot, policy):
         source.write_bytes(snapshot)
         render_group(source, work / "pages", demo_profile(policy))
         return {
-            f"examples/demo/{name}.md": (work / "pages" / f"{name}.md").read_bytes()
-            for name in ("ongoing", "papers", "confnotes", "pubnotes")
+            f"examples/demo/{name}": (work / "pages" / name).read_bytes()
+            for name in (*GROUP_PAGES.values(), "assets/analysis-map.svg")
         }
 
 
@@ -153,6 +153,9 @@ def stage(root=ROOT, *, group_pages=()):
             prefix = f"local-groups/{group.lower()}"
             for filename in GROUP_PAGES.values():
                 sources[f"{prefix}/{filename}"] = (directory / filename).read_bytes()
+            map_path = directory / "assets/analysis-map.svg"
+            if map_path.is_file():
+                sources[f"{prefix}/assets/analysis-map.svg"] = map_path.read_bytes()
             config["nav"].insert(
                 position,
                 {

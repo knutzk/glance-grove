@@ -24,6 +24,7 @@ and are handled separately in the [upgrade guide](upgrading.md#preserve-the-inpu
 | `glance_curated_registry.json` | Validated, enriched records from `build-registry`; input to rendering and Python preparation. |
 | `ongoing.md` | Ongoing-analysis cards from `render-group`. |
 | `papers.md`, `confnotes.md`, `pubnotes.md` | Separate publication tables from `render-group`. |
+| `assets/analysis-map.svg` | Clickable map of the ongoing analyses and their subgroup affiliations. |
 | `assets/grove-*.css`, `assets/grove-*.js` | Presentation and controls generated with the pages. The four asset pairs are `common`, `ongoing`, `papers` and `notes`. |
 | `view-report.json` | Private counts, input fingerprints and explanations from `render-group`. |
 

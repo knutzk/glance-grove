@@ -21,8 +21,8 @@ it should remain outside the website's published content.
 
 ## What generation produces
 
-Each render writes `ongoing.md`, `papers.md`, `confnotes.md`, `pubnotes.md`, shared
-CSS/JavaScript assets and `view-report.json`. It uses one group and a saved curated
+Each render writes `ongoing.md`, `papers.md`, `confnotes.md`, `pubnotes.md`,
+`assets/analysis-map.svg`, shared CSS/JavaScript assets and `view-report.json`. It uses one group and a saved curated
 registry, without network access. Choose an explicit output directory; the
 standalone `render-group` default is `pages/group`.
 
@@ -53,6 +53,17 @@ their leading or additional main-group affiliation and identifies the policy
 table used for publications. A publication policy can select other groups,
 subgroups or keywords; it does not change ongoing-analysis membership.
 Browser filters only narrow records already included in a generated page.
+
+Both `grove render-group` and `grove refresh` generate a clickable map for
+each rendered group and link it from the ongoing analyses page. Keep
+`assets/analysis-map.svg` beside the other generated assets so its links resolve to `../ongoing/` on the built site. Each coloured
+subgroup opens its existing filter, including historical labels. Grey hubs show
+other recorded affiliations. The bottom section holds analyses and subgroups
+with no path to a coloured hub, including analyses without any subgroup.
+
+When embedding the map with an HTML `<object>`, set `color-scheme: light dark`
+on the object in your site CSS. This matches the SVG and lets the page
+background show through when readers switch themes.
 
 If curation rules or citation data changed, first rebuild from the saved API
 snapshot, then render the new registry:
