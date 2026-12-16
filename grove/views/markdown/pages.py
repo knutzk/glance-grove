@@ -3,8 +3,7 @@
 
 """Publication pages and ongoing analyses, rendered without selection or file I/O."""
 
-import re
-
+from ...provenance import generator_credit
 from ..curation import archive_curation_statement
 from .formatting import text
 from .links import external, glance_url
@@ -46,18 +45,13 @@ def archive_curation_intro(view):
 
 def provenance(view, revision=None):
     fetched = text(view.source_metadata.get("fetched_at") or "unknown")
-    repository = "https://github.com/knutzk/glance-grove"
-    generator = f"Generated with [GROVE]({repository})"
-    if revision and re.fullmatch(r"[0-9a-f]{40}(?:-dirty)?", revision):
-        commit = revision.removesuffix("-dirty")
-        generator += f", commit [`{commit[:12]}`]({repository}/commit/{commit})"
-        if revision.endswith("-dirty"):
-            generator += " (modified checkout)"
+    credit = generator_credit(
+        revision, lambda label, url: f"[{label}]({url})", code=lambda sha: f"`{sha}`"
+    )
     return (
         "---\n\n"
         f'GLANCE data extracted: <code class="grove-snapshot-date">{fetched}</code>. '
-        + generator
-        + ".\n\n"
+        f"{credit}\n\n"
     )
 
 
