@@ -101,7 +101,7 @@ a time. The tutorial's render command can update pages while the preview runs.
 | `examples/demo/work/pages/ongoing.md` | Four analyses with overlapping subgroups, keywords and different review stages. |
 | `examples/demo/work/pages/papers.md` | Two papers with DOIs and two submitted papers without DOIs, shown as **Under review**. |
 | `examples/demo/work/pages/confnotes.md`, `examples/demo/work/pages/pubnotes.md` | Four notes per page, including one superseded note hidden by default. |
-| `examples/demo/work/pages/assets/` | CSS and JavaScript for styling and interaction. |
+| `examples/demo/work/pages/assets/` | The clickable analysis map, CSS and JavaScript. |
 | `examples/demo/work/pages/view-report.json` | Selection decisions, provenance and diagnostics for the invented records; also copied into the standalone site. |
 | `examples/demo/work/demo-policy.toml` | Editable policy copied during setup. |
 | `examples/demo/work/site/` | Built standalone HTML and assets. |

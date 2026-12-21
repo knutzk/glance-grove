@@ -130,6 +130,18 @@ def warn_generator_mismatch(data, *, label):
         )
 
 
+def generator_credit(revision, link, *, code=str):
+    """Format the shared GROVE attribution using the output's link syntax."""
+    repository = "https://github.com/knutzk/glance-grove"
+    credit = "Generated with " + link("GROVE", repository)
+    if revision and _REVISION.fullmatch(revision):
+        commit = revision.removesuffix("-dirty")
+        credit += ", commit " + link(code(commit[:12]), f"{repository}/commit/{commit}")
+        if revision.endswith("-dirty"):
+            credit += " (modified checkout)"
+    return credit + "."
+
+
 def markdown_provenance(
     content, *, revision, snapshot, sha256, profile_sha256=None, generator_sha256=None
 ):

@@ -93,7 +93,8 @@ class RenderReproducibilityTests(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
                 current = contents(output)
-                self.assertEqual(len(current), 13)  # Four pages, report, eight assets.
+                # Four pages, report, map and eight browser assets.
+                self.assertEqual(len(current), 14)
                 self.assertNotIn(str(work).encode(), current["view-report.json"])
                 if baseline is None:
                     baseline = current

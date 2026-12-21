@@ -44,6 +44,7 @@ def prepare_refresh(args):
         "confnotes.md",
         "pubnotes.md",
         "view-report.json",
+        "assets/analysis-map.svg",
     ]
     names += ["assets/" + name for name in ASSET_NAMES]
     outputs += [directory / name for directory, _ in plans for name in names]

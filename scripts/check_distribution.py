@@ -460,6 +460,7 @@ def main():
         )
         assert not (group_output / "index.md").exists()
         assert not (group_output / "publications.md").exists()
+        assert (group_output / "assets/analysis-map.svg").is_file()
         assert (group_output / "ongoing.md").is_file()
         assert "grove-papers" in (group_output / "papers.md").read_text()
         assert (group_output / "confnotes.md").is_file()

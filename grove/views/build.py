@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ..provenance import markdown_provenance
 from ..registry import CuratedRegistry
+from .analysis_map import render_analysis_map
 from .assets import asset_documents
 from .markdown.pages import (
     confnotes_page,
@@ -40,6 +41,7 @@ def render_group(snapshot, output_dir, profile):
         "papers.md": papers_page(view, revision=revision),
         "confnotes.md": confnotes_page(view, revision=revision),
         "pubnotes.md": pubnotes_page(view, revision=revision),
+        "assets/analysis-map.svg": render_analysis_map(view, revision=revision),
         "view-report.json": json.dumps(report, ensure_ascii=False, indent=2) + "\n",
     }
     for name in tuple(documents):
